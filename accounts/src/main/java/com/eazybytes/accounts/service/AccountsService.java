@@ -37,8 +37,6 @@ public class AccountsService {
             throw new CustomerAlreadyExistsException("Customer with mobile number " + customerDto.getMobile() + " already exists");
         }
         Customer customer = CustomerMapper.mapToCustomer(customerDto, new Customer());
-        customer.setCreatedAt(LocalDateTime.now());
-        customer.setCreatedBy("Web API");
         Customer persistedCustomer = customerRepo.save(customer);
         accountRepo.save(createCustomerAccount(persistedCustomer));
     }
@@ -50,8 +48,6 @@ public class AccountsService {
         account.setCustomerId(customer.getCustomerId());
         account.setAccountType("Savings");
         account.setBranchAddress("Address");
-        account.setCreatedAt(LocalDateTime.now());
-        account.setCreatedBy("Web API");
         return account;
     }
 
@@ -93,6 +89,5 @@ public class AccountsService {
         );
         customerRepo.delete(customer);
         accountRepo.deleteByCustomerId(customer.getCustomerId());
-
     }
 }
