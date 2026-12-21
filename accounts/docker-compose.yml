@@ -1,0 +1,35 @@
+services:
+  accounts:
+    image: "accounts:latest"
+    container_name: "accounts"
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 999M
+    networks:
+      - eazybank
+
+  loans:
+    image: "loan:0.0.1-SNAPSHOT"
+    container_name: "loans"
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    networks:
+      - eazybank
+
+  cards:
+    image: "card:latest"
+    container_name: "cards"
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    networks:
+      - eazybank
+
+networks:
+  eazybank:
+    driver: bridge

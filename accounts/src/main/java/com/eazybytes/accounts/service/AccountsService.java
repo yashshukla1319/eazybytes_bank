@@ -12,7 +12,6 @@ import com.eazybytes.accounts.repo.AccountRepo;
 import com.eazybytes.accounts.repo.CustomerRepo;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Random;
 
@@ -21,6 +20,7 @@ public class AccountsService {
 
     private final AccountRepo accountRepo;
     private final CustomerRepo customerRepo;
+
     public AccountsService(AccountRepo accountRepo, CustomerRepo customerRepo) {
         this.accountRepo = accountRepo;
         this.customerRepo = customerRepo;
@@ -34,7 +34,8 @@ public class AccountsService {
     public void createAccount(CustomerDto customerDto) {
         Optional<Customer> byMobile = customerRepo.findByMobile(customerDto.getMobile());
         if (byMobile.isPresent()) {
-            throw new CustomerAlreadyExistsException("Customer with mobile number " + customerDto.getMobile() + " already exists");
+            throw new CustomerAlreadyExistsException(
+                    "Customer with mobile number " + customerDto.getMobile() + " already exists");
         }
         Customer customer = CustomerMapper.mapToCustomer(customerDto, new Customer());
         Customer persistedCustomer = customerRepo.save(customer);
@@ -52,11 +53,11 @@ public class AccountsService {
     }
 
     public CustomerDto fetchAccountDetails(String mobile) {
-        Customer customer = customerRepo.findByMobile(mobile).orElseThrow(() ->
-                new ResourceNotFoundException("Customer", "mobile", mobile));
+        Customer customer = customerRepo.findByMobile(mobile)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer", "mobile", mobile));
 
         Account account = accountRepo.findByCustomerId(customer.getCustomerId()).orElseThrow(
-                () ->  new ResourceNotFoundException("Account", "customerId", customer.getCustomerId().toString()));
+                () -> new ResourceNotFoundException("Account", "customerId", customer.getCustomerId().toString()));
 
         CustomerDto customerDto = CustomerMapper.mapToCustomerDto(customer, new CustomerDto());
         customerDto.setAccountDto(AccountMapper.mapToAccountDto(account, new AccountDto()));
@@ -68,14 +69,14 @@ public class AccountsService {
         boolean isUpdated = false;
         AccountDto accountDto = customerDto.getAccountDto();
         Account account = accountRepo.findById(accountDto.getAccountNumber()).orElseThrow(
-                () -> new ResourceNotFoundException("Account", "AccountNumber", accountDto.getAccountNumber().toString()));
+                () -> new ResourceNotFoundException("Account", "AccountNumber",
+                        accountDto.getAccountNumber().toString()));
         AccountMapper.mapToAccount(accountDto, account);
         account = accountRepo.save(account);
 
         var customerID = account.getCustomerId();
         Customer customer = customerRepo.findById(customerID).orElseThrow(
-                () ->  new ResourceNotFoundException("Customer", "CustomerID", customerID.toString())
-        );
+                () -> new ResourceNotFoundException("Customer", "CustomerID", customerID.toString()));
         CustomerMapper.mapToCustomer(customerDto, customer);
         customerRepo.save(customer);
         isUpdated = true;
@@ -85,8 +86,7 @@ public class AccountsService {
 
     public void removeAccount(String mobile) {
         Customer customer = customerRepo.findByMobile(mobile).orElseThrow(
-                () -> new ResourceNotFoundException("Customer", "mobile", mobile)
-        );
+                () -> new ResourceNotFoundException("Customer", "mobile", mobile));
         customerRepo.delete(customer);
         accountRepo.deleteByCustomerId(customer.getCustomerId());
     }
