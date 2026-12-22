@@ -5,9 +5,9 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 
 @Component("auditorAwareImpl")
-public class AuditImpl implements AuditorAware {
+public class AuditImpl implements AuditorAware<String> {
     @Override
-    public Optional getCurrentAuditor() {
+    public Optional<String> getCurrentAuditor() {
         return Optional.of("ACCOUNT_MS");
     }
 }

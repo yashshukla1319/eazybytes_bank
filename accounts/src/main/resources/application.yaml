@@ -18,7 +18,23 @@ spring:
       ddl-auto: update
     show-sql: true
 
+  profiles:
+    active:
+    - "qa"
 
+build:
+  version: 3.0.0
+
+
+accounts:
+  message: "Welcome to EazyBank Accounts Microservice"
+  contactDetails:
+    name: "Yash Shukla"
+    email: "yash.shukla@example.com"
+    phone: "1234567890"
+  onCallSupport:
+    name: "John Doe"
+    email: "john.doe@example.com"
 
 
 
