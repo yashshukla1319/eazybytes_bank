@@ -1,0 +1,12 @@
+build:
+  version: 1.0.0
+
+accounts:
+  message: "Welcome to EazyBank Accounts Microservice - PROD"
+  contactDetails:
+    name: "Yash Shukla"
+    email: "yash.shukla@production.com"
+    phone: "1234567890"
+  onCallSupport:
+    - 666437534
+    - 777875685

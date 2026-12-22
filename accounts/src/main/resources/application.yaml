@@ -18,23 +18,30 @@ spring:
       ddl-auto: update
     show-sql: true
 
+  config:
+    import:
+    - "optional:configserver:http://localhost:8085/"
+
   profiles:
     active:
     - "qa"
 
-build:
-  version: 3.0.0
+# build:
+#   version: 3.0.0
+
+server:
+  port: 8080
 
 
-accounts:
-  message: "Welcome to EazyBank Accounts Microservice"
-  contactDetails:
-    name: "Yash Shukla"
-    email: "yash.shukla@example.com"
-    phone: "1234567890"
-  onCallSupport:
-    name: "John Doe"
-    email: "john.doe@example.com"
+# accounts:
+#   message: "Welcome to EazyBank Accounts Microservice"
+#   contactDetails:
+#     name: "Yash Shukla"
+#     email: "yash.shukla@example.com"
+#     phone: "1234567890"
+#   onCallSupport:
+#     name: "John Doe"
+#     email: "john.doe@example.com"
 
 
 

@@ -1,0 +1,12 @@
+build:
+  version: 2.0.0
+
+accounts:
+  message: "Welcome to EazyBank Accounts Microservice - QA"
+  contactDetails:
+    name: "Yash Shukla"
+    email: "yash.shukla@qa.com"
+    phone: "1234567890"
+  onCallSupport:
+    - 1234753454
+    - 1236875685
