@@ -18,13 +18,32 @@ spring:
       ddl-auto: update
     show-sql: true
 
+  cloud:
+    config:
+      server:
+        monitor:
+          validation-filter-enabled: false
+
+
   config:
     import:
     - "optional:configserver:http://localhost:8085/"
 
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: "guest"
+    password: guest
+
   profiles:
     active:
-    - "qa"
+    - "QA"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 
 # build:
 #   version: 3.0.0
